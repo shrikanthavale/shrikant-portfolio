@@ -1,7 +1,7 @@
 import { siteConfig } from "@/app/site.config";
 
 export default function BrutalistHero() {
-  const { hero } = siteConfig;
+  const { hero, resume } = siteConfig;
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
@@ -29,6 +29,9 @@ export default function BrutalistHero() {
         </a>
         <a href={hero.cta.secondary.href} className="ds-btn-secondary px-6 py-3 text-sm">
           {hero.cta.secondary.label}
+        </a>
+        <a href={resume.path} download className="ds-btn-secondary px-6 py-3 text-sm">
+          Download Resume
         </a>
       </div>
 

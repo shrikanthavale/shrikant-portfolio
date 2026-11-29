@@ -32,3 +32,15 @@ test.describe("Navigation", () => {
     await expect(page.locator('a[href="#contact"]').filter({ hasText: /let.s talk/i })).toBeVisible();
   });
 });
+
+test.describe("Resume download", () => {
+  test("hero shows a resume download link that serves the PDF", async ({ page, request }) => {
+    await page.goto("/");
+    const link = page.locator('#hero a[download][href="/Havale_Shrikant.pdf"]:visible');
+    await expect(link).toHaveCount(1);
+
+    const response = await request.get("/Havale_Shrikant.pdf");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+  });
+});

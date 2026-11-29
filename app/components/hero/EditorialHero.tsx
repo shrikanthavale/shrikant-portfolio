@@ -1,7 +1,7 @@
 import { siteConfig } from "@/app/site.config";
 
 export default function EditorialHero() {
-  const { hero } = siteConfig;
+  const { hero, resume } = siteConfig;
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-20 sm:py-28">
@@ -29,6 +29,9 @@ export default function EditorialHero() {
         </a>
         <a href={hero.cta.secondary.href} className="ds-link-accent text-sm font-medium">
           {hero.cta.secondary.label} →
+        </a>
+        <a href={resume.path} download className="ds-link-accent text-sm font-medium">
+          Download Resume ↓
         </a>
       </div>
       <p

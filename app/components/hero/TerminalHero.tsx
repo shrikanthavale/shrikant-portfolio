@@ -1,7 +1,7 @@
 import { siteConfig } from "@/app/site.config";
 
 export default function TerminalHero() {
-  const { hero, person } = siteConfig;
+  const { hero, person, resume } = siteConfig;
 
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:py-24 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
@@ -44,6 +44,9 @@ export default function TerminalHero() {
           </a>
           <a href={hero.cta.secondary.href} className="ds-btn-secondary px-5 py-2.5 text-sm">
             ls projects/
+          </a>
+          <a href={resume.path} download className="ds-btn-secondary px-5 py-2.5 text-sm">
+            wget resume.pdf
           </a>
         </div>
         <p

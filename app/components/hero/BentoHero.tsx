@@ -4,7 +4,7 @@ import { siteConfig } from "@/app/site.config";
 const iconMap = { LayoutTemplate, Zap, ShieldCheck };
 
 export default function BentoHero() {
-  const { hero } = siteConfig;
+  const { hero, resume } = siteConfig;
   const [statA, statB, ...restStats] = hero.stats;
 
   return (
@@ -24,6 +24,9 @@ export default function BentoHero() {
             </a>
             <a href={hero.cta.secondary.href} className="ds-btn-secondary px-6 py-3 text-sm">
               {hero.cta.secondary.label}
+            </a>
+            <a href={resume.path} download className="ds-btn-secondary px-6 py-3 text-sm">
+              Download Resume
             </a>
           </div>
           <p className="ds-soft mt-5 text-sm">{hero.credentials}</p>
