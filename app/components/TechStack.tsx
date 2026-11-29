@@ -1,9 +1,12 @@
 import {
-  Cloud,
+  Activity,
   Database,
+  FlaskConical,
+  Layers,
   Leaf,
   Package,
   ServerCog,
+  Sparkles,
   Workflow,
 } from "lucide-react";
 
@@ -17,7 +20,7 @@ export default function TechStack() {
     {
       icon: Leaf,
       name: 'Spring Boot',
-      description: 'Modular, testable Spring Boot applications with security and metrics.',
+      description: 'Spring Boot services with Spring Data JPA and Hibernate, built to be modular and testable.',
     },
     {
       icon: Package,
@@ -27,17 +30,32 @@ export default function TechStack() {
     {
       icon: Database,
       name: 'Redis',
-      description: 'Cache and distributed locking to reduce latency and improve throughput.',
+      description: 'Caching and low-latency shared state between services.',
     },
     {
       icon: Workflow,
       name: 'RabbitMQ',
-      description: 'Event-driven systems and streaming pipelines for reliable async processing.',
+      description: 'Event-driven communication and reliable asynchronous processing.',
     },
     {
-      icon: Cloud,
-      name: 'OCI',
-      description: 'Infrastructure automation and resilient cloud deployments on OCI.',
+      icon: Layers,
+      name: 'Architecture',
+      description: 'Domain-driven design and hexagonal architecture, enforced by automated rules.',
+    },
+    {
+      icon: FlaskConical,
+      name: 'Testing and CI',
+      description: 'JUnit 5, Mockito and Cypress, with GitLab CI and GitHub Actions pipelines.',
+    },
+    {
+      icon: Activity,
+      name: 'Monitoring',
+      description: 'Prometheus, Grafana and ELK for metrics and logs.',
+    },
+    {
+      icon: Sparkles,
+      name: 'AI-assisted development',
+      description: 'Spec-driven work with Claude Code and GitHub Copilot.',
     },
   ];
 
