@@ -3,7 +3,8 @@ import ProjectTabs, { type ProjectTab } from "@/app/components/ProjectTabs";
 import { TECH_BADGE_META } from "@/app/components/ProjectCard";
 import { siteConfig } from "@/app/site.config";
 import type { Project } from "@/app/data/projects";
-import { Cpu, ExternalLink, Github } from "lucide-react";
+import { Cpu, ExternalLink } from "lucide-react";
+import { GithubIcon } from "@/app/components/BrandIcons";
 
 type ProjectPageShellProps = {
   project: Project;
@@ -41,7 +42,7 @@ export default function ProjectPageShell({ project, slug, tabs }: Readonly<Proje
         {project.githubUrl && (
           <div className="mt-6 flex flex-col gap-3 rounded-[var(--ds-radius-card)] border border-[var(--ds-accent-border)] bg-[var(--ds-accent-soft)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <Github className="ds-accent-text h-5 w-5 shrink-0" aria-hidden="true" />
+              <GithubIcon className="ds-accent-text h-5 w-5 shrink-0" aria-hidden="true" />
               <p className="ds-text text-sm font-medium">
                 This portfolio is open source and available as a template
               </p>

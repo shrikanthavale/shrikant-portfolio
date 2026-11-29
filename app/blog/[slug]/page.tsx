@@ -12,7 +12,7 @@ import type { TocItem } from "@/app/components/BlogToc";
 import { getPostBySlug, getPostSlugs, getPosts } from "@/app/lib/getPosts";
 import type { Metadata } from "next";
 import { siteConfig } from "@/app/site.config";
-import { Linkedin } from "lucide-react";
+import { LinkedinIcon } from "@/app/components/BrandIcons";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -399,7 +399,7 @@ export default async function BlogPostPage({ params }: Readonly<BlogPostPageProp
                 return (
                   <div className="flex shrink-0 items-center gap-2">
                     <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" className={`ds-accent-text ${pillCls}`}>
-                      <Linkedin className="h-4 w-4" aria-hidden="true" />
+                      <LinkedinIcon className="h-4 w-4" aria-hidden="true" />
                       <span>LinkedIn</span>
                     </a>
                     <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X" className={`ds-muted ${pillCls}`}>

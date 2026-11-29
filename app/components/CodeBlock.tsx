@@ -15,15 +15,8 @@ export default function CodeBlock({ lang, codeText, children }: Readonly<CodeBlo
     try {
       await navigator.clipboard.writeText(codeText);
     } catch {
-      // Fallback for environments where clipboard API is unavailable
-      const textarea = document.createElement("textarea");
-      textarea.value = codeText;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
+      // Clipboard API unavailable or denied: leave the button unchanged.
+      return;
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
