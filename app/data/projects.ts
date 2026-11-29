@@ -128,12 +128,9 @@ export const projects: Project[] = [
       "Evaluated static analysis, Java Security Manager, sandboxing and Unix accounts before selecting VM isolation as the only approach that closes the full threat model.",
     ],
     outcomes: [
-      "Prototype for executing code in contained environment",
-      "Built a REST API (.war deployed on Tomcat) using Oracle VirtualBox SDK with 7 endpoints: check connection, get VM details, start VM, stop VM, clone VM, compile Java program, execute Java program.",
-      "Each student assigned a dedicated isolated SliTaz Linux VM (64MB RAM, 1GB HDD) — malicious code damage contained to that VM only, cloneable from master in seconds.",
-      "Moodle question type plugin integrated with Moodle gradebook, student accounts, course system and quiz workflow — instructors can mix programming questions with MCQ, true/false etc.",
-      "Evaluated multiple security alternatives before the VM approach: static analysis, Java Security Manager, sandboxing, Unix accounts — documented why each was insufficient.",
-      "REST API published on GitHub for reuse in other e-learning platforms beyond Moodle.",
+      "A working prototype that runs student code in a contained environment.",
+      "A REST API published on GitHub for reuse in e-learning platforms beyond Moodle.",
+      "A documented comparison showing why static analysis, the Java Security Manager, sandboxing and Unix accounts were insufficient.",
     ],
   },
   {
@@ -188,7 +185,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/shrikanthavale/shrikant-portfolio",
     role: "Designer and Engineer",
     context:
-      "Personal project to build a consulting-focused portfolio applying the same production engineering standards used in enterprise backend systems.",
+      "Personal project to build a personal portfolio applying the same production engineering standards used in enterprise backend systems.",
     architecture: [
       "GitHub Actions CI pipeline with commit validation, lint, typecheck and build gates",
       "SonarCloud static analysis with quality gates blocking poor code from merging",
