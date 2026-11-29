@@ -29,12 +29,12 @@ This is a **Next.js 16 App Router** portfolio site deployed on Vercel, using sta
 
 All routes live under `app/`. Static pages generate params at build time via `generateStaticParams()`:
 
-- `/` — Home, composes all section components from `app/components/`
-- `/blog/[slug]` — Dynamic blog posts rendered from Markdown files in `app/data/posts/`
-- `/projects/[slug]` — Dynamic project detail pages driven by `app/data/projects.ts`
-- `/certifications`, `/journey` — Static content pages
-- `POST /api/contact` — Contact form: rate limiting (5 req/10 min per IP), optional Cloudflare Turnstile, honeypot, then delegates to `app/lib/email.ts`
-- `POST /api/ops/deploy-health` — Authenticated health check (requires `x-deploy-health-token` header)
+- `/` - Home, composes all section components from `app/components/`
+- `/blog/[slug]` - Dynamic blog posts rendered from Markdown files in `app/data/posts/`
+- `/projects/[slug]` - Dynamic project detail pages driven by `app/data/projects.ts`
+- `/certifications`, `/journey` - Static content pages
+- `POST /api/contact` - Contact form: rate limiting (5 req/10 min per IP), optional Cloudflare Turnstile, honeypot, then delegates to `app/lib/email.ts`
+- `POST /api/ops/deploy-health` - Authenticated health check (requires `x-deploy-health-token` header)
 
 ### Content System
 
@@ -48,8 +48,8 @@ All routes live under `app/`. Static pages generate params at build time via `ge
 
 `app/lib/email.ts` exports `sendPortfolioEmail()` with a dual-provider fallback:
 
-1. SMTP (Hostinger) — used if `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` are set
-2. Resend — fallback
+1. SMTP (Hostinger) - used if `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` are set
+2. Resend - fallback
 
 ### Theme
 
@@ -59,7 +59,7 @@ Dark/light theming via `next-themes`. `ThemeProvider` wraps the app in the root 
 
 - **Security headers** (CSP, HSTS, X-Frame-Options, etc.) are configured in `next.config.ts`
 - **Path alias**: `@/*` maps to the repo root (e.g., `@/app/lib/email`)
-- **Tailwind CSS 4** — no separate config file; uses `@tailwindcss/postcss`
+- **Tailwind CSS 4** - no separate config file; uses `@tailwindcss/postcss`
 - **Prettier**: double quotes, semicolons, trailing commas, 100-char print width
 
 ### Environment Variables

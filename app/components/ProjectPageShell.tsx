@@ -62,7 +62,7 @@ export default function ProjectPageShell({ project, slug, tabs }: Readonly<Proje
             <div className="flex items-center gap-3">
               <ExternalLink className="ds-accent-text h-5 w-5 shrink-0" aria-hidden="true" />
               <p className="ds-text text-sm font-medium">
-                This product is live — try it free at {project.liveUrl.replace(/^https?:\/\//, "")}
+                This product is live - try it free at {project.liveUrl.replace(/^https?:\/\//, "")}
               </p>
             </div>
             <a

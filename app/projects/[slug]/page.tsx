@@ -56,7 +56,7 @@ const flowBySlug: Record<string, { heading: string; intro: string; steps: FlowSt
         step: "1",
         title: "Pick a pack",
         detail:
-          "Choose a certification or entrance-exam pack — OCP Java 21, OCI, AWS AI Practitioner, MHT-CET and more. No account needed to start.",
+          "Choose a certification or entrance-exam pack - OCP Java 21, OCI, AWS AI Practitioner, MHT-CET and more. No account needed to start.",
       },
       {
         step: "2",
@@ -86,7 +86,7 @@ const flowBySlug: Record<string, { heading: string; intro: string; steps: FlowSt
         step: "6",
         title: "Readiness verdict",
         detail:
-          "Likely ready / Borderline / Not yet — weighted by the official topic weights where the exam owner publishes them.",
+          "Likely ready / Borderline / Not yet - weighted by the official topic weights where the exam owner publishes them.",
       },
     ],
   },
@@ -105,7 +105,7 @@ const flowBySlug: Record<string, { heading: string; intro: string; steps: FlowSt
         step: "2",
         title: "Verify",
         detail:
-          "Each question is routed to its oracle: javac compile-and-run, JDBC against an Oracle fixture, SymPy, Pint or the chemistry verifier — or the second-model judge if it has no mechanical oracle.",
+          "Each question is routed to its oracle: javac compile-and-run, JDBC against an Oracle fixture, SymPy, Pint or the chemistry verifier - or the second-model judge if it has no mechanical oracle.",
       },
       {
         step: "3",
@@ -117,7 +117,7 @@ const flowBySlug: Record<string, { heading: string; intro: string; steps: FlowSt
         step: "4",
         title: "Lint",
         detail:
-          "Key balance, duplicate and positional options, letter references in explanations — per-question lints gate the batch before it is stamped verified.",
+          "Key balance, duplicate and positional options, letter references in explanations - per-question lints gate the batch before it is stamped verified.",
       },
       {
         step: "5",
@@ -207,7 +207,7 @@ export default async function ProjectPage({ params }: Readonly<ProjectPageProps>
               <h2 className="ds-display-font ds-text text-xl">Research context</h2>
               <p className="mt-3 text-sm leading-7 ds-muted">{project.context}</p>
               <p className="mt-3 text-sm leading-7 ds-muted">
-                Existing automated graders were built as standalone tools — disconnected from LMS
+                Existing automated graders were built as standalone tools - disconnected from LMS
                 platforms and never designed to handle the security risks of running arbitrary
                 student code. The research tackled both gaps simultaneously: full Moodle integration
                 and execution isolation via per-user virtual machines.
@@ -219,7 +219,7 @@ export default async function ProjectPage({ params }: Readonly<ProjectPageProps>
               </h2>
               <p className="mt-3 text-sm leading-7 ds-muted">
                 Automated evaluation of programming assignments requires actually running
-                student-submitted code. That code is untrusted by definition — a student may
+                student-submitted code. That code is untrusted by definition - a student may
                 knowingly or unknowingly submit programs that delete files, exhaust memory, spin
                 infinite loops, or open network connections to internal services. Reek (1989) noted
                 this directly: execution of alien code in a live environment may result in damage to
@@ -229,7 +229,7 @@ export default async function ProjectPage({ params }: Readonly<ProjectPageProps>
                 The thesis evaluated four isolation approaches before landing on VM-per-user: static
                 analysis (bypassable with reflection), Java Security Manager (same-JVM, no resource
                 limits, removed in Java 21), Unix accounts with ulimit (shared kernel, no
-                per-submission tree limits), and finally full VM isolation — the only approach that
+                per-submission tree limits), and finally full VM isolation - the only approach that
                 closes every vector in the threat model.
               </p>
             </div>
@@ -245,7 +245,7 @@ export default async function ProjectPage({ params }: Readonly<ProjectPageProps>
               Architecture and implementation highlights
             </h2>
             <p className="mt-3 text-sm leading-7 ds-muted">
-              The system is structured as four layers with clear abstraction boundaries — each layer
+              The system is structured as four layers with clear abstraction boundaries - each layer
               independently replaceable without changing the infrastructure beneath it.
             </p>
             <ul className="mt-4 space-y-2 text-sm leading-7 ds-muted">
@@ -265,7 +265,7 @@ export default async function ProjectPage({ params }: Readonly<ProjectPageProps>
                 Trade-offs and what I would do differently today
               </h3>
               <p className="mt-3 text-sm leading-7 ds-muted">
-                Full VMs provide the strongest isolation guarantee but are expensive — boot time,
+                Full VMs provide the strongest isolation guarantee but are expensive - boot time,
                 disk footprint, and memory overhead per user make the 1-VM-per-user model
                 impractical at scale. The thesis future work section explicitly named Docker
                 containerization as the natural successor, written in 2015 before container runtimes
@@ -273,7 +273,7 @@ export default async function ProjectPage({ params }: Readonly<ProjectPageProps>
               </p>
               <p className="mt-3 text-sm leading-7 ds-muted">
                 Today the same architecture would use gVisor or Firecracker microVMs at the
-                execution layer — kernel-level isolation without full VM overhead — with cgroups v2
+                execution layer - kernel-level isolation without full VM overhead - with cgroups v2
                 for hard CPU and memory limits, network namespace isolation to block all egress by
                 default, and a read-only root filesystem with a short-lived writable scratch mount
                 discarded after each run. The REST API contract and Moodle plugin architecture would
@@ -292,7 +292,7 @@ export default async function ProjectPage({ params }: Readonly<ProjectPageProps>
             <p className="mt-3 text-sm leading-7 ds-muted">
               Successfully prototyped an end-to-end system where student Java code submitted in
               Moodle was compiled and executed in isolated remote VMs, with results returned
-              automatically — the same architectural concept used today by HackerRank and LeetCode.
+              automatically - the same architectural concept used today by HackerRank and LeetCode.
             </p>
             <ul className="mt-4 space-y-2 text-sm leading-7 ds-muted">
               {project.outcomes.map((item) => (

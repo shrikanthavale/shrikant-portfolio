@@ -21,16 +21,16 @@ A production-grade developer portfolio template built with Next.js, TypeScript, 
 
 ## Features
 
-- **Single-file configuration** — all personal data lives in `app/site.config.ts`
-- **Dark / light theme** — system-aware with manual toggle via `next-themes`
-- **Blog system** — Markdown files with YAML frontmatter, tag support, syntax highlighting
-- **Project showcase** — typed data file with individual project detail pages
-- **Career journey timeline** — animated scroll-driven timeline from a typed data file
-- **Certifications page** — filterable grid driven by a data file
-- **Contact form** — rate-limited, honeypot-protected, Cloudflare Turnstile support, dual email provider (SMTP + Resend fallback)
-- **Visitor counter** — privacy-friendly, Redis-based, deduplicates per IP per day
-- **CI/CD pipeline** — GitHub Actions: commitlint → ESLint → TypeScript → build → Playwright E2E → Lighthouse CI → SonarCloud
-- **SEO optimized** — sitemap, robots.txt, Open Graph, Twitter cards, JSON-LD schema
+- **Single-file configuration** - all personal data lives in `app/site.config.ts`
+- **Dark / light theme** - system-aware with manual toggle via `next-themes`
+- **Blog system** - Markdown files with YAML frontmatter, tag support, syntax highlighting
+- **Project showcase** - typed data file with individual project detail pages
+- **Career journey timeline** - animated scroll-driven timeline from a typed data file
+- **Certifications page** - filterable grid driven by a data file
+- **Contact form** - rate-limited, honeypot-protected, Cloudflare Turnstile support, dual email provider (SMTP + Resend fallback)
+- **Visitor counter** - privacy-friendly, Redis-based, deduplicates per IP per day
+- **CI/CD pipeline** - GitHub Actions: commitlint → ESLint → TypeScript → build → Playwright E2E → Lighthouse CI → SonarCloud
+- **SEO optimized** - sitemap, robots.txt, Open Graph, Twitter cards, JSON-LD schema
 
 ---
 
@@ -63,7 +63,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Everything you need to personalise is in **`app/site.config.ts`**. Edit this file once and the entire site updates.
 
-### `person` — your identity
+### `person` - your identity
 
 ```ts
 person: {
@@ -76,7 +76,7 @@ person: {
 }
 ```
 
-### `social` — all social profiles
+### `social` - all social profiles
 
 ```ts
 social: [
@@ -87,10 +87,10 @@ social: [
 ];
 ```
 
-`navbarVisible: true` — shown in the navbar icon row and the contact section buttons.
-`navbarVisible: false` — shown in the footer social list only.
+`navbarVisible: true` - shown in the navbar icon row and the contact section buttons.
+`navbarVisible: false` - shown in the footer social list only.
 
-### `navbar` — navigation links and CTA
+### `navbar` - navigation links and CTA
 
 ```ts
 navbar: {
@@ -105,19 +105,19 @@ navbar: {
 }
 ```
 
-### `hero` — landing section
+### `hero` - landing section
 
 Controls the tagline, headline, bio, credentials badge, CTA buttons, service cards, and stat grid.
 
-### `contact` — contact section
+### `contact` - contact section
 
 Controls the section heading, subheading, hint box, message placeholder, response time label, and the success message shown after form submission.
 
-### `footer` — quick links
+### `footer` - quick links
 
 The `quickLinks` array drives the footer link columns. Hash links (`#section`) render as `<a>` tags; path links (`/page`) render as Next.js `<Link>` tags automatically.
 
-### `seo` — metadata and Open Graph
+### `seo` - metadata and Open Graph
 
 ```ts
 seo: {
@@ -131,7 +131,7 @@ seo: {
 }
 ```
 
-### `resume` — resume download
+### `resume` - resume download
 
 ```ts
 resume: {
@@ -145,7 +145,7 @@ resume: {
 
 Beyond `site.config.ts`, four data files hold all section content. Replace them with your own.
 
-### Projects — `app/data/projects.ts`
+### Projects - `app/data/projects.ts`
 
 A typed array of `Project` objects. Each entry generates both a card on the home page and a full detail page at `/projects/[slug]`.
 
@@ -159,7 +159,7 @@ A typed array of `Project` objects. Each entry generates both a card on the home
 }
 ```
 
-### Certifications — `app/data/certifications.ts`
+### Certifications - `app/data/certifications.ts`
 
 A typed array of `Certification` objects shown on the `/certifications` page.
 
@@ -173,7 +173,7 @@ A typed array of `Certification` objects shown on the `/certifications` page.
 }
 ```
 
-### Career Journey — `app/data/journey.ts`
+### Career Journey - `app/data/journey.ts`
 
 A typed array of `TimelineEntry` objects rendered as the animated scroll timeline on `/journey`.
 
@@ -192,7 +192,7 @@ A typed array of `TimelineEntry` objects rendered as the animated scroll timelin
 }
 ```
 
-### Blog Posts — `app/data/posts/`
+### Blog Posts - `app/data/posts/`
 
 Each post is a `.md` or `.mdx` file with YAML frontmatter:
 
@@ -228,7 +228,7 @@ Copy `.env.example` to `.env.local` and fill in your values.
 | `KV_REST_API_URL`                | No                 | Vercel KV endpoint (auto-injected)       |
 | `KV_REST_API_TOKEN`              | No                 | Vercel KV token (auto-injected)          |
 
-SMTP is used when `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS` are all set. Otherwise Resend is used. Turnstile is optional — omit both keys to disable the widget entirely.
+SMTP is used when `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS` are all set. Otherwise Resend is used. Turnstile is optional - omit both keys to disable the widget entirely.
 
 ### Visitor Counter (Optional)
 
@@ -255,7 +255,7 @@ To enable:
 1. Push your fork to GitHub.
 2. Go to [vercel.com](https://vercel.com), import the repository.
 3. Add all environment variables from `.env.local` in the Vercel project settings.
-4. Deploy — Vercel detects Next.js automatically.
+4. Deploy - Vercel detects Next.js automatically.
 
 ### Deployment Health Check (optional)
 

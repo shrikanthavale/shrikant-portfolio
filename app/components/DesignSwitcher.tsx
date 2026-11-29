@@ -30,7 +30,7 @@ function applyDesign(id: DesignId) {
   try {
     localStorage.setItem(STORAGE_KEY, id);
   } catch {
-    // localStorage unavailable (private mode) — design still applies for this visit
+    // localStorage unavailable (private mode) - design still applies for this visit
   }
 }
 

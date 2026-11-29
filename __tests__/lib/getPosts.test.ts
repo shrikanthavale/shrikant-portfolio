@@ -1,5 +1,5 @@
 /**
- * Tests for getPosts() — the main listing function.
+ * Tests for getPosts() - the main listing function.
  * fs and gray-matter are fully mocked so no real files are touched.
  */
 

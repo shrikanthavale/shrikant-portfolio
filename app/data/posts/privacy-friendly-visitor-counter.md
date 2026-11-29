@@ -6,7 +6,7 @@ tags: "redis,nextjs,architecture,privacy"
 source: "original"
 ---
 
-I wanted a visitor counter on my portfolio. Not for analytics—I don't care about bounce rates or session flows. Just a simple number showing how many people have visited. The problem is that most visitor counters are either trivial (increment on every request) or excessive (full Google Analytics tracking).
+I wanted a visitor counter on my portfolio. Not for analytics - I don't care about bounce rates or session flows. Just a simple number showing how many people have visited. The problem is that most visitor counters are either trivial (increment on every request) or excessive (full Google Analytics tracking).
 
 So I built something in the middle. It took about 200 lines of code and uses only Vercel KV (Redis).
 
@@ -18,7 +18,7 @@ Increment-on-every-request sounds simple. Load the page, bang, counter goes up. 
 - Bots make requests too. The count becomes noise.
 - No way to distinguish between a bot and a real visitor.
 
-The other extreme is overkill. Google Analytics, Plausible, Segment—they're powerful but track way too much. You need to worry about privacy policies, GDPR, consent management, and cookie banners.
+The other extreme is overkill. Google Analytics, Plausible, Segment - they're powerful but track way too much. You need to worry about privacy policies, GDPR, consent management, and cookie banners.
 
 I wanted something in between. Count visits accurately enough, respect privacy completely, keep infrastructure minimal.
 

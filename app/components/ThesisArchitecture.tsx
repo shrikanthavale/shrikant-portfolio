@@ -38,7 +38,7 @@ export default function ThesisArchitecture() {
         System Architecture Diagrams
       </h3>
 
-      {/* Diagram 1 — Overall architecture */}
+      {/* Diagram 1 - Overall architecture */}
       <DiagramFigure
         src="/thesis/SystemArchitecture.png"
         alt="4-layer system architecture: Application Layer (Moodle), VM Management & Programming API on Tomcat, Oracle VirtualBox SDK, and Virtualization Layer with SliTaz Linux VMs"
@@ -46,14 +46,14 @@ export default function ThesisArchitecture() {
         priority
       />
 
-      {/* Diagram 2 — Deployment */}
+      {/* Diagram 2 - Deployment */}
       <DiagramFigure
         src="/thesis/DeploymentDiagram.png"
         alt="Deployment diagram showing Moodle machine communicating with the API server and Oracle VirtualBox environment via TCP/IP"
-        caption="Deployment diagram — Moodle machine communicating with API server and VirtualBox environment via TCP/IP"
+        caption="Deployment diagram - Moodle machine communicating with API server and VirtualBox environment via TCP/IP"
       />
 
-      {/* Diagrams 3a–3c — Layer detail row */}
+      {/* Diagrams 3a-3c - Layer detail row */}
       <div className="grid gap-6 sm:grid-cols-3">
         <DiagramFigure
           src="/thesis/SystemArchitecture_VMPAPILayer.png"
@@ -68,7 +68,7 @@ export default function ThesisArchitecture() {
         <DiagramFigure
           src="/thesis/SystemArchitecture_ApplicationLayer_Moodle.png"
           alt="Application layer showing Moodle question type plugin integration with gradebook, student accounts and course system"
-          caption="Application Layer — Moodle integration"
+          caption="Application Layer - Moodle integration"
         />
       </div>
     </div>

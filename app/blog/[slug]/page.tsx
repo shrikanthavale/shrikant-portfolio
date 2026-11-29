@@ -360,7 +360,7 @@ export default async function BlogPostPage({ params }: Readonly<BlogPostPageProp
             {post.excerpt}
           </p>
 
-          {/* Meta row — indigo left-border accent */}
+          {/* Meta row - indigo left-border accent */}
           <div className="mt-7 border-l-2 border-[var(--ds-accent-border)] pl-3">
             <div className="ds-soft flex items-center justify-between gap-x-3 gap-y-1 text-sm">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -413,7 +413,7 @@ export default async function BlogPostPage({ params }: Readonly<BlogPostPageProp
           </div>
         </header>
 
-        {/* ── Table of contents (inline — hidden on desktop where sidebar takes over) ── */}
+        {/* ── Table of contents (inline - hidden on desktop where sidebar takes over) ── */}
         <div className="mt-10 lg:hidden">
           <BlogToc items={tocItems} />
         </div>

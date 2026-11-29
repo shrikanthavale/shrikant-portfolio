@@ -1,6 +1,6 @@
 /**
  * Tests for the career journey timeline data.
- * No mocks needed — these are pure data integrity checks.
+ * No mocks needed - these are pure data integrity checks.
  */
 
 import { timelineEntries } from "@/app/data/journey";
@@ -19,7 +19,7 @@ describe("timelineEntries array", () => {
 });
 
 describe("each timeline entry", () => {
-  it.each(timelineEntries)("$title ($period) — has the required text fields", (entry) => {
+  it.each(timelineEntries)("$title ($period) - has the required text fields", (entry) => {
     for (const field of [
       entry.title,
       entry.stage,
@@ -33,21 +33,21 @@ describe("each timeline entry", () => {
     }
   });
 
-  it.each(timelineEntries)("$title ($period) — has a valid accent and kind", ({ accent, kind }) => {
+  it.each(timelineEntries)("$title ($period) - has a valid accent and kind", ({ accent, kind }) => {
     expect(VALID_ACCENTS).toContain(accent);
     expect(VALID_KINDS).toContain(kind);
   });
 
-  it.each(timelineEntries)("$title ($period) — has a period of years", ({ period }) => {
+  it.each(timelineEntries)("$title ($period) - has a period of years", ({ period }) => {
     expect(period).toMatch(/^\d{4}(-(\d{4}|Present))?$/);
   });
 
-  it.each(timelineEntries)("$title ($period) — has tags and highlights", ({ tags, highlights }) => {
+  it.each(timelineEntries)("$title ($period) - has tags and highlights", ({ tags, highlights }) => {
     expect(tags.length).toBeGreaterThan(0);
     expect(highlights.length).toBeGreaterThan(0);
   });
 
-  it.each(timelineEntries)("$title ($period) — does not mention Robot Framework", (entry) => {
+  it.each(timelineEntries)("$title ($period) - does not mention Robot Framework", (entry) => {
     expect(JSON.stringify(entry)).not.toMatch(/robot framework/i);
   });
 });

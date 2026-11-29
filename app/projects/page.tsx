@@ -5,7 +5,7 @@ import { projects } from "@/app/data/projects";
 import { siteConfig } from "@/app/site.config";
 
 const description =
-  "Backend engineering projects by Shrikant Havale — microservices, distributed systems, event-driven architecture, and real-world system design.";
+  "Backend engineering projects by Shrikant Havale - microservices, distributed systems, event-driven architecture, and real-world system design.";
 
 export const metadata: Metadata = {
   title: "Projects",

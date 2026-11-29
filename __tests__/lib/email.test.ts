@@ -74,7 +74,7 @@ describe("SMTP provider", () => {
   });
 
   it("does not attempt SMTP when SMTP_HOST is missing", async () => {
-    // Only set partial SMTP config — SMTP_HOST is absent
+    // Only set partial SMTP config - SMTP_HOST is absent
     process.env.SMTP_USER = "user@test.example";
     process.env.SMTP_PASS = "secret";
     process.env.CONTACT_TO_EMAIL = "to@test.example";

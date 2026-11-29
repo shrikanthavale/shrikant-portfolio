@@ -6,7 +6,7 @@ import { getPosts } from "@/app/lib/getPosts";
 import { siteConfig } from "@/app/site.config";
 
 const description =
-  "Articles on backend engineering — Java microservices, distributed systems, resiliency patterns, observability, and event-driven architecture.";
+  "Articles on backend engineering - Java microservices, distributed systems, resiliency patterns, observability, and event-driven architecture.";
 
 export const metadata: Metadata = {
   title: "Blog",

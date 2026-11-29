@@ -75,7 +75,7 @@ export default function TerminalHero() {
           {hero.services.map((service) => (
             <p key={service.title} className="ds-text">
               <span className="ds-accent-text">▸</span> {service.title}
-              <span className="ds-soft"> — {service.description.toLowerCase()}</span>
+              <span className="ds-soft"> - {service.description.toLowerCase()}</span>
             </p>
           ))}
           <p className="ds-soft mt-4">{"// stats"}</p>

@@ -1,6 +1,6 @@
 /**
  * Tests for the projects data array and getProjectBySlug().
- * No mocks needed — these are pure data integrity checks.
+ * No mocks needed - these are pure data integrity checks.
  *
  * Note: the actual Project type has no `id` field; the unique identifier
  * is `slug`. Required fields checked here match the TypeScript definition.
@@ -21,22 +21,22 @@ describe("projects array", () => {
 });
 
 describe("each project", () => {
-  it.each(projects)("$title — has a non-empty slug", ({ slug }) => {
+  it.each(projects)("$title - has a non-empty slug", ({ slug }) => {
     expect(typeof slug).toBe("string");
     expect(slug.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(projects)("$title — has a non-empty title", ({ title }) => {
+  it.each(projects)("$title - has a non-empty title", ({ title }) => {
     expect(typeof title).toBe("string");
     expect(title.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(projects)("$title — has a non-empty description", ({ description }) => {
+  it.each(projects)("$title - has a non-empty description", ({ description }) => {
     expect(typeof description).toBe("string");
     expect(description.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(projects)("$title — has at least one tag", ({ tags }) => {
+  it.each(projects)("$title - has at least one tag", ({ tags }) => {
     expect(Array.isArray(tags)).toBe(true);
     expect(tags.length).toBeGreaterThan(0);
     tags.forEach((tag) => {
@@ -45,22 +45,22 @@ describe("each project", () => {
     });
   });
 
-  it.each(projects)("$title — has a non-empty role", ({ role }) => {
+  it.each(projects)("$title - has a non-empty role", ({ role }) => {
     expect(typeof role).toBe("string");
     expect(role.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(projects)("$title — has a non-empty context", ({ context }) => {
+  it.each(projects)("$title - has a non-empty context", ({ context }) => {
     expect(typeof context).toBe("string");
     expect(context.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(projects)("$title — has at least one architecture bullet", ({ architecture }) => {
+  it.each(projects)("$title - has at least one architecture bullet", ({ architecture }) => {
     expect(Array.isArray(architecture)).toBe(true);
     expect(architecture.length).toBeGreaterThan(0);
   });
 
-  it.each(projects)("$title — has at least one outcome", ({ outcomes }) => {
+  it.each(projects)("$title - has at least one outcome", ({ outcomes }) => {
     expect(Array.isArray(outcomes)).toBe(true);
     expect(outcomes.length).toBeGreaterThan(0);
   });

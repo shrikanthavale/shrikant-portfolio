@@ -13,7 +13,7 @@ import { buildPersonJsonLd } from "@/app/lib/personJsonLd";
 const { person, seo, social } = siteConfig;
 const pageTitle = `${person.name} | ${person.title}`;
 
-// Geist powers the default (bento) design and is the primary UI font —
+// Geist powers the default (bento) design and is the primary UI font -
 // preload it so first paint is fast.
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +31,7 @@ const geistMono = Geist_Mono({
 });
 
 // Newsreader (editorial) and Archivo Black (brutalist) are only used once a
-// visitor opts into those designs via the switcher. Don't preload them — they
+// visitor opts into those designs via the switcher. Don't preload them - they
 // would otherwise block first paint on every page for fonts most visitors
 // never see. They load on demand (with a swap fallback) when the design changes.
 const newsreader = Newsreader({

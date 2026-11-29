@@ -3,7 +3,7 @@ import ExperienceTimeline from "@/app/components/ExperienceTimeline";
 import SubpageTopBar from "@/app/components/SubpageTopBar";
 
 const description =
-  "A timeline of Shrikant Havale's career as a backend engineer — roles, responsibilities, and growth across enterprise and product companies.";
+  "A timeline of Shrikant Havale's career as a backend engineer - roles, responsibilities, and growth across enterprise and product companies.";
 
 export const metadata: Metadata = {
   title: "Career Journey",

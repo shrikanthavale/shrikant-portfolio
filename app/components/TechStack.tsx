@@ -15,7 +15,7 @@ export default function TechStack() {
     {
       icon: ServerCog,
       name: 'Java',
-      description: 'Java is the foundation of my backend work—clean, stable, and performant services.',
+      description: 'Java is the foundation of my backend work - clean, stable, and performant services.',
     },
     {
       icon: Leaf,

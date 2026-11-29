@@ -62,7 +62,7 @@ describe("getPostBySlug()", () => {
   });
 
   it("prefers .md over .mdx when both would exist", () => {
-    // existsSync returns true on first call (.md) — .mdx never checked
+    // existsSync returns true on first call (.md) - .mdx never checked
     (mockedFs.existsSync as jest.Mock).mockReturnValueOnce(true);
     (mockedFs.readFileSync as jest.Mock).mockReturnValue("raw");
     mockMatter.mockReturnValue(fakeGrayMatter("Markdown Post"));

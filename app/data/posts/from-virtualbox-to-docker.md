@@ -16,7 +16,7 @@ This post rebuilds that architecture using the tools available in 2026. The thre
 
 The 2015 system had four layers:
 
-![Original four-layer thesis architecture — SliTaz Linux VMs at the base, VBox SDK above it, Java/Tomcat REST API in the middle, and Moodle plugin at the top](/images/blog/SystemArchitecture.png)
+![Original four-layer thesis architecture - SliTaz Linux VMs at the base, VBox SDK above it, Java/Tomcat REST API in the middle, and Moodle plugin at the top](/images/blog/SystemArchitecture.png)
 
 The REST API in Layer 3 exposed these operations:
 
@@ -28,13 +28,13 @@ POST /vm/{id}/stop      → shut down
 DELETE /vm/{id}         → delete clone
 ```
 
-Every student got their own VM cloned from a minimal SliTaz Linux base image — 30MB, just enough for SSH and a JRE. If a student's code crashed the VM, it was deleted and cloned fresh. The host was never touched.
+Every student got their own VM cloned from a minimal SliTaz Linux base image - 30MB, just enough for SSH and a JRE. If a student's code crashed the VM, it was deleted and cloned fresh. The host was never touched.
 
 The architecture was already correct in 2015. The thesis even noted Docker as the natural next step in the future work section. At the time Docker was too new to rely on in an academic context. That constraint no longer exists.
 
 ## What Changes With Docker
 
-The core security guarantee stays the same — isolated execution environment per submission, disposable after use. What changes is how that environment is implemented.
+The core security guarantee stays the same - isolated execution environment per submission, disposable after use. What changes is how that environment is implemented.
 
 **VMs → Containers**
 
@@ -48,7 +48,7 @@ USER runner
 CMD ["sh", "-c", "javac Main.java && java -cp . Main"]
 ```
 
-This base image is ~180MB — heavier than SliTaz but still trivial compared to a full VM. More importantly it starts in under a second.
+This base image is ~180MB - heavier than SliTaz but still trivial compared to a full VM. More importantly it starts in under a second.
 
 **VirtualBox SDK → Docker API**
 
@@ -88,7 +88,7 @@ docker.copyArchiveToContainerCmd(containerId)
 
 **Resource limits**
 
-The 2015 architecture had no built-in resource limits on the VMs — they were addressed in future work. Docker cgroups solve this directly:
+The 2015 architecture had no built-in resource limits on the VMs - they were addressed in future work. Docker cgroups solve this directly:
 
 ```java
 HostConfig hostConfig = HostConfig.newHostConfig()
@@ -112,7 +112,7 @@ This single configuration block closes most of the threat model from the origina
 
 The 2015 system allocated one VM per student for the duration of a quiz. This was necessary because VM startup time was too slow for per-submission allocation.
 
-With containers starting in milliseconds, you can allocate one container per submission instead — start it, run the code, capture output, destroy it. No state persists between submissions.
+With containers starting in milliseconds, you can allocate one container per submission instead - start it, run the code, capture output, destroy it. No state persists between submissions.
 
 ```java
 public ExecutionResult execute(String sourceCode) {
@@ -153,7 +153,7 @@ spec:
             allowPrivilegeEscalation: false
 ```
 
-Each submission becomes a Kubernetes Job. The cluster schedules it, runs it, collects output, and cleans up. The REST API in Layer 3 becomes a job submission API — the same contract as before, with Kubernetes handling execution instead of direct Docker calls.
+Each submission becomes a Kubernetes Job. The cluster schedules it, runs it, collects output, and cleans up. The REST API in Layer 3 becomes a job submission API - the same contract as before, with Kubernetes handling execution instead of direct Docker calls.
 
 ## The Architecture Today
 
@@ -167,7 +167,7 @@ Layer 2: Container Runtime API (Docker Engine / containerd)
 Layer 1: Container Layer (Docker + cgroups, or Kubernetes pods)
 ```
 
-The four-layer separation is preserved. Layer 3 is still a REST API accepting source code and returning results. Layers 1 and 2 have been swapped for container primitives. Layer 4 is unchanged — it still just makes HTTP calls and doesn't know what runs beneath.
+The four-layer separation is preserved. Layer 3 is still a REST API accepting source code and returning results. Layers 1 and 2 have been swapped for container primitives. Layer 4 is unchanged - it still just makes HTTP calls and doesn't know what runs beneath.
 
 ## For Higher Security Requirements
 
@@ -177,7 +177,7 @@ If the threat model requires kernel-level isolation without full VM overhead, tw
 
 **Firecracker** is a microVM hypervisor used by AWS Lambda. Sub-second startup, hardware-enforced isolation, minimal memory footprint. The strongest isolation short of a full VM.
 
-Both integrate with the same container tooling — the Layer 3 API doesn't change.
+Both integrate with the same container tooling - the Layer 3 API doesn't change.
 
 ## Final Takeaway
 
@@ -185,4 +185,4 @@ The 2015 thesis got the architecture right. Four clean layers, each independentl
 
 What has changed is the implementation of Layers 1 and 2. VMs have been replaced by containers that are faster, lighter, and better equipped with resource controls. The security model is the same. The operational overhead is dramatically lower.
 
-If I were building this today, the Spring Boot submission API would look almost identical to the 2015 Java/Tomcat REST service. The VirtualBox SDK calls would be replaced by Docker API calls. Everything else — the layer separation, the per-execution isolation, the disposable environment model — maps directly.
+If I were building this today, the Spring Boot submission API would look almost identical to the 2015 Java/Tomcat REST service. The VirtualBox SDK calls would be replaced by Docker API calls. Everything else - the layer separation, the per-execution isolation, the disposable environment model - maps directly.

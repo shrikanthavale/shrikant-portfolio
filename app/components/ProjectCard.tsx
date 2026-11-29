@@ -201,7 +201,7 @@ export default function ProjectCard({
                 rel="noopener noreferrer"
                 className={`ds-link-accent block text-xs ${outcomes?.length ? "mt-1.5" : ""}`}
               >
-                Open source — available as a template on GitHub
+                Open source - available as a template on GitHub
               </a>
             )}
             {liveUrl && (
@@ -211,7 +211,7 @@ export default function ProjectCard({
                 rel="noopener noreferrer"
                 className={`ds-link-accent block text-xs ${outcomes?.length || githubUrl ? "mt-1.5" : ""}`}
               >
-                Live product — {liveUrl.replace(/^https?:\/\//, "")} ↗
+                Live product - {liveUrl.replace(/^https?:\/\//, "")} ↗
               </a>
             )}
           </div>

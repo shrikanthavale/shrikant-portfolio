@@ -1,6 +1,6 @@
 /**
  * Tests for the certifications data array.
- * No mocks needed — these are pure data integrity checks.
+ * No mocks needed - these are pure data integrity checks.
  *
  * Note: the actual Certification type uses `title` (not `name`) and
  * `year: number` (not a date string), matching the TypeScript definition.
@@ -31,38 +31,38 @@ describe("certifications array", () => {
 });
 
 describe("each certification", () => {
-  it.each(certifications)("$title — has a non-empty id", ({ id }) => {
+  it.each(certifications)("$title - has a non-empty id", ({ id }) => {
     expect(typeof id).toBe("string");
     expect(id.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(certifications)("$title — has a non-empty title", ({ title }) => {
+  it.each(certifications)("$title - has a non-empty title", ({ title }) => {
     expect(typeof title).toBe("string");
     expect(title.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(certifications)("$title — has a non-empty issuer", ({ issuer }) => {
+  it.each(certifications)("$title - has a non-empty issuer", ({ issuer }) => {
     expect(typeof issuer).toBe("string");
     expect(issuer.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(certifications)("$title — has a positive integer year", ({ year }) => {
+  it.each(certifications)("$title - has a positive integer year", ({ year }) => {
     expect(Number.isInteger(year)).toBe(true);
     expect(year).toBeGreaterThan(2000);
     expect(year).toBeLessThanOrEqual(new Date().getFullYear() + 1);
   });
 
-  it.each(certifications)("$title — has a non-empty domain", ({ domain }) => {
+  it.each(certifications)("$title - has a non-empty domain", ({ domain }) => {
     expect(typeof domain).toBe("string");
     expect(domain.trim().length).toBeGreaterThan(0);
   });
 
-  it.each(certifications)("$title — has a valid status value", ({ status }) => {
+  it.each(certifications)("$title - has a valid status value", ({ status }) => {
     expect(VALID_STATUSES).toContain(status);
   });
 
   it.each(certifications.filter((c) => c.credentialId !== undefined))(
-    "$title — credentialId is a non-empty string when present",
+    "$title - credentialId is a non-empty string when present",
     ({ credentialId }) => {
       expect(typeof credentialId).toBe("string");
       expect((credentialId as string).trim().length).toBeGreaterThan(0);

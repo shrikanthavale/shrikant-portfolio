@@ -1,12 +1,12 @@
 ---
 title: "Building a Moodle question type plugin for automated programming assessment"
 date: "2026-04-12"
-excerpt: "How the application layer of my thesis was built as a PHP plugin inside Moodle — the plugin architecture, folder structure, database design, and how it consumes the VM execution API beneath it."
+excerpt: "How the application layer of my thesis was built as a PHP plugin inside Moodle - the plugin architecture, folder structure, database design, and how it consumes the VM execution API beneath it."
 tags: "php,moodle,architecture,system-design,java"
 source: "thesis"
 ---
 
-The bottom three layers of my thesis architecture handle the hard problems: virtual machine provisioning, the VirtualBox SDK, and a REST API for remote code execution. But none of that is visible to the people who actually use the system — instructors writing questions and students submitting answers. That interface is Layer 4: the Moodle plugin.
+The bottom three layers of my thesis architecture handle the hard problems: virtual machine provisioning, the VirtualBox SDK, and a REST API for remote code execution. But none of that is visible to the people who actually use the system - instructors writing questions and students submitting answers. That interface is Layer 4: the Moodle plugin.
 
 This post focuses on the application layer. How the Moodle plugin was built, how it fits into Moodle's extension model, and what the plugin looks like from the inside.
 
@@ -29,9 +29,9 @@ The thesis prototype chose Moodle because it was the target platform, but the ar
 
 ## How Moodle's Plugin System Works
 
-Moodle is structured as a core application surrounded by plugins. The core provides infrastructure — courses, users, enrolment, the quiz engine — and plugins add specific functionality without modifying core code.
+Moodle is structured as a core application surrounded by plugins. The core provides infrastructure - courses, users, enrolment, the quiz engine - and plugins add specific functionality without modifying core code.
 
-![Moodle platform architecture — core services and the plugin ecosystem showing how question type plugins interact with the quiz engine, gradebook, and database](/images/blog/moodle_architecture.png)
+![Moodle platform architecture - core services and the plugin ecosystem showing how question type plugins interact with the quiz engine, gradebook, and database](/images/blog/moodle_architecture.png)
 
 A Moodle plugin is physically just a folder of PHP files placed at the correct path. The plugin type and name determine the path. For a question type plugin named `programming`, the path is:
 
@@ -45,7 +45,7 @@ Moodle discovers and installs it automatically from there. The folder name becom
 
 Every Moodle question type plugin follows a standard structure. Each file has a defined role.
 
-![Programming Question plugin folder structure — showing the PHP files, their purpose, and how the plugin integrates with Moodle's quiz and question engine](/images/blog/moodle_programming_folderstructure.png)
+![Programming Question plugin folder structure - showing the PHP files, their purpose, and how the plugin integrates with Moodle's quiz and question engine](/images/blog/moodle_programming_folderstructure.png)
 
 The key files:
 
@@ -89,7 +89,7 @@ Defines `qtype_programming`, extending `question_type`. Responsible for:
 Defines `qtype_programming_question`, extending `question_graded_automatically_with_countback`. This is the runtime question object:
 
 - Holds all question data in memory during a quiz attempt
-- Contains the `grade_response()` method — receives a student's submitted code, calls the REST API to compile and execute it on the assigned VM, compares stdout with the expected output, and returns a fraction between 0 and 1 for the grade
+- Contains the `grade_response()` method - receives a student's submitted code, calls the REST API to compile and execute it on the assigned VM, compares stdout with the expected output, and returns a fraction between 0 and 1 for the grade
 - Acts as the bridge between the student's submission and the execution infrastructure
 
 ### renderer.php
@@ -99,7 +99,7 @@ Defines `qtype_programming_renderer`, extending `qtype_renderer`. Student-facing
 - Renders the question text and code template inside Moodle's quiz interface
 - Shows a code editor pre-filled with the instructor's template
 - Displays compilation and execution feedback after each attempt
-- All styling uses Moodle's existing CSS classes — the plugin adds no custom styles
+- All styling uses Moodle's existing CSS classes - the plugin adds no custom styles
 
 ### XMLSerializer.php
 
@@ -114,7 +114,7 @@ This is the only place in the plugin where the XML contract with Layer 3 is visi
 
 Two additional tables were created beyond what Moodle's question engine already provides:
 
-![Moodle Programming Question plugin database design — custom tables linking to Moodle's core question tables for storing source code, class names, and expected input/output pairs](/images/blog/moodle_programming_database.png)
+![Moodle Programming Question plugin database design - custom tables linking to Moodle's core question tables for storing source code, class names, and expected input/output pairs](/images/blog/moodle_programming_database.png)
 
 **`mdl_qtype_programming_options`**
 
@@ -138,7 +138,7 @@ Stores expected input/output pairs for grading:
 | `input`    | Text                | Input to feed to the program (visible to student) |
 | `output`   | Text                | Expected output for grading (hidden from student) |
 
-The rest — question text, category, marks, timestamps — is stored in Moodle's core `mdl_question` table and managed by the question engine. The plugin only stores what is specific to programming questions.
+The rest - question text, category, marks, timestamps - is stored in Moodle's core `mdl_question` table and managed by the question engine. The plugin only stores what is specific to programming questions.
 
 ## The Communication Flow
 
@@ -177,13 +177,13 @@ The plugin has no knowledge of VMs, SSH, or VirtualBox. It only knows: there is 
 
 ## Instructor and Student Experience
 
-From the instructor's side, writing a programming question looks similar to writing any other Moodle question — except the form has a code editor, compile/execute buttons, and input/output pair fields. The instructor writes the reference solution, compiles it to verify it works, and saves.
+From the instructor's side, writing a programming question looks similar to writing any other Moodle question - except the form has a code editor, compile/execute buttons, and input/output pair fields. The instructor writes the reference solution, compiles it to verify it works, and saves.
 
 From the student's side, the quiz looks like any Moodle quiz. The programming question shows a description and a code template in an editor. The student writes their solution, submits, and sees a grade. No indication of what runs behind it.
 
 ## What Would Change Today
 
-The architecture of the plugin is sound — the layer separation, the REST API abstraction, and the Moodle extension model all hold. The implementation details would change:
+The architecture of the plugin is sound - the layer separation, the REST API abstraction, and the Moodle extension model all hold. The implementation details would change:
 
 - XML → JSON for the Layer 3 API contract (simpler serialisation, no `XMLSerializer.php` needed)
 - The code editor in the UI would use a proper editor like CodeMirror or Monaco rather than a plain `<textarea>`
