@@ -28,7 +28,7 @@ test.describe("Static pages", () => {
 
   test("project detail page loads (emergency-operations-control-platform)", async ({ page }) => {
     await page.goto("/projects/emergency-operations-control-platform");
-    await expect(page).toHaveTitle(/Emergency Operations/i);
+    await expect(page).toHaveTitle(/Public-Safety Command-Center Platform/i);
     await expect(page.locator("h1")).toBeVisible();
   });
 

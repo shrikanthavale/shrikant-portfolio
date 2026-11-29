@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProjectBySlug, projects } from "@/app/data/projects";
-import SystemArchitecture from "@/app/components/SystemArchitecture";
 import PortfolioArchitecture from "@/app/components/PortfolioArchitecture";
 import ThesisArchitecture from "@/app/components/ThesisArchitecture";
 import ProjectPageShell from "@/app/components/ProjectPageShell";
@@ -31,10 +30,11 @@ const architectureLabelsBySlug: Record<string, string[]> = {
     "Import contract",
   ],
   "emergency-operations-control-platform": [
-    "Gateway and service boundaries",
-    "Asynchronous coordination",
+    "Core Spring Boot services",
+    "Event-driven communication",
     "Low-latency shared state",
-    "Fault isolation",
+    "Caching in resource allocation",
+    "Monolith restructuring",
   ],
 };
 
@@ -374,30 +374,7 @@ export default async function ProjectPage({ params }: Readonly<ProjectPageProps>
   const flowTab = buildFlowTab(slug);
 
   let architectureContent: React.ReactNode;
-  if (slug === "emergency-operations-control-platform") {
-    architectureContent = (
-      <>
-        <p className="mt-3 text-sm leading-7 ds-muted">
-          The delivery model centered on four architectural concerns. The diagram below shows how
-          those concerns connected in the runtime flow.
-        </p>
-        <div className="mt-5 grid gap-3">
-          {project.architecture.map((item, index) => (
-            <div
-              key={item}
-              className="rounded-[var(--ds-radius-card)] border ds-rule bg-[var(--ds-bg-alt)] p-4"
-            >
-              <p className="ds-eyebrow text-xs">
-                {architectureLabels[index] ?? `Architecture focus ${index + 1}`}
-              </p>
-              <p className="mt-2 text-sm leading-7 ds-muted">{item}</p>
-            </div>
-          ))}
-        </div>
-        <SystemArchitecture embedded />
-      </>
-    );
-  } else if (slug === "portfolio-development") {
+  if (slug === "portfolio-development") {
     architectureContent = <PortfolioArchitecture />;
   } else if (architectureLabels.length > 0) {
     architectureContent = (
