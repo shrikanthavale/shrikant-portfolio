@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
 
     // Fallback: generate unique anonymous ID to avoid undercounting
     if (!ip) {
-      ip = `anon-${Math.random().toString(36).slice(2, 11)}`;
+      ip = `anon-${crypto.randomUUID()}`;
     }
 
     // Create a deduplication key: visit:{ip}:{YYYY-MM-DD}

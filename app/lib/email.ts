@@ -29,7 +29,7 @@ function escapeHtml(value: string) {
 
 function buildDeliverySubject(subject: string) {
   const timestamp = new Date().toISOString().replaceAll(/[-:]/g, "").replaceAll("T", "-").slice(0, 14);
-  const shortId = Math.random().toString(36).slice(2, 8).toUpperCase();
+  const shortId = crypto.randomUUID().slice(0, 6).toUpperCase();
   return `[Portfolio ${timestamp}-${shortId}] ${subject}`;
 }
 

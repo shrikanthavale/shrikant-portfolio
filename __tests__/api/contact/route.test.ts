@@ -121,6 +121,27 @@ describe("input validation", () => {
 
     expect(response.status).toBe(200);
   });
+
+  it.each(["alice@example..com", "alice@.example.com", "alice@example"])(
+    "returns 400 for malformed domain %s",
+    async (email) => {
+      const response = (await POST(
+        makeRequest({ name: "Alice", email, message: "Hello" }),
+      )) as unknown as MockResponse;
+
+      expect(response.status).toBe(400);
+    },
+  );
+
+  it("rejects a long dotless domain quickly (no regex backtracking)", async () => {
+    const start = Date.now();
+    const response = (await POST(
+      makeRequest({ name: "Alice", email: `a@${".".repeat(115)}@`, message: "Hello" }),
+    )) as unknown as MockResponse;
+
+    expect(response.status).toBe(400);
+    expect(Date.now() - start).toBeLessThan(500);
+  });
 });
 
 describe("successful submission", () => {

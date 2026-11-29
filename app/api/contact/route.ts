@@ -15,7 +15,8 @@ const MAX_REQUESTS_PER_WINDOW = 5;
 const requestBuckets = new Map<string, number[]>();
 
 function isEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  // Dots only separate domain labels, so matching is linear (no backtracking blow-up).
+  return /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(value);
 }
 
 function clamp(value: string, max: number) {
