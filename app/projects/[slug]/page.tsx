@@ -20,6 +20,11 @@ const architectureLabelsBySlug: Record<string, string[]> = {
     "Learning loop",
     "Readiness verdict",
     "Content supply chain",
+    "Modular monolith",
+    "Sign-in and API security",
+    "Quality gates",
+    "Testing",
+    "Hosting",
   ],
   "testhoop-qgen": [
     "Module layout",
