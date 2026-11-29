@@ -13,40 +13,6 @@ export type TimelineEntry = {
 
 export const timelineEntries: TimelineEntry[] = [
   {
-    title: "Secondary Certificate Examination (10th Standard)",
-    accent: "rose",
-    kind: "education",
-    stage: "School Foundation",
-    location: "Kalwa, India",
-    period: "2001-2002",
-    role: "New English School Kalwa",
-    narrative:
-      "Completed secondary education with strong results and built a disciplined foundation for technical learning.",
-    tags: ["Secondary Education", "Science", "Mathematics"],
-    highlights: [
-      "Achieved 83% in the Secondary Certificate Examination.",
-      "Built early strength in analytical and quantitative subjects.",
-      "Established a strong base for engineering-focused studies.",
-    ],
-  },
-  {
-    title: "Higher Secondary Education (Science)",
-    accent: "rose",
-    kind: "education",
-    stage: "Pre-Engineering",
-    location: "Thane, India",
-    period: "2002-2004",
-    role: "New English Junior College",
-    narrative:
-      "Focused on science-stream coursework to prepare for formal engineering education and analytical problem-solving.",
-    tags: ["Higher Secondary", "Science", "Pre-Engineering"],
-    highlights: [
-      "Completed higher secondary education with 75% marks.",
-      "Focused on core science subjects relevant to engineering pathways.",
-      "Prepared for undergraduate computer engineering curriculum.",
-    ],
-  },
-  {
     title: "Bachelor's Degree in Computer Engineering",
     accent: "rose",
     kind: "education",
@@ -105,14 +71,9 @@ export const timelineEntries: TimelineEntry[] = [
     location: "Pune, India",
     period: "2012",
     role: "Career Break",
-    narrative:
-      "Took a short planned break for recovery after a leg injury, then returned to full-time software development.",
+    narrative: "Took a short career break, then returned to full-time software development.",
     tags: ["Recovery", "Resilience", "Career Continuity"],
-    highlights: [
-      "Focused on recovery from a broken left femur bone.",
-      "Returned to engineering with renewed long-term focus.",
-      "Resumed career momentum toward enterprise backend roles.",
-    ],
+    highlights: ["Resumed career momentum toward enterprise backend roles."],
   },
   {
     title: "Capgemini",
@@ -191,29 +152,48 @@ export const timelineEntries: TimelineEntry[] = [
     period: "2015-2018",
     role: "Software Developer",
     narrative:
-      "Built backend services for emergency-response systems where reliability and response time were critical.",
-    tags: ["Java", "Spring Boot", "RabbitMQ", "Redis", "Robot Framework"],
+      "Built backend services for a 24x7 public-safety command-center platform where reliability and response time were critical.",
+    tags: ["Java", "Spring Boot", "RabbitMQ", "Redis"],
     highlights: [
-      "Built distributed backend services for emergency-response systems.",
+      "Built distributed backend services for a 24x7 public-safety command-center platform.",
       "Implemented secure Spring APIs for operator-facing capabilities.",
-      "Automated integration testing with Robot Framework, Cypress, and API suites.",
+      "Automated integration testing with Cypress and API suites.",
     ],
   },
   {
     title: "Eurofunk Kappacher GmbH",
     accent: "cyan",
     kind: "work",
-    stage: "Independent Delivery",
+    stage: "Remote Contract",
     location: "Pune, India (Remote)",
-    period: "2018-Present",
-    role: "Software Developer (Freelance)",
+    period: "2018-2026",
+    role: "Software Engineer (Contract)",
     narrative:
-      "Continued delivering distributed emergency-response backend systems remotely, with focus on reliability and practical engineering outcomes.",
+      "Continued on the same 24x7 public-safety command-center platform as a contractor from Pune, improving performance, modularity and test automation while leading a team.",
     tags: ["Spring", "Microservices", "RabbitMQ", "Redis", "Remote Delivery"],
     highlights: [
-      "Delivered backend features for real-world emergency operation workflows.",
-      "Implemented microservice communication patterns with RabbitMQ and Redis.",
-      "Sustained long-term freelance delivery for mission-critical domains.",
+      "Introduced in-memory caching in resource allocation.",
+      "Made service responses 30% faster.",
+      "Helped restructure the core monolith into domain-driven modules.",
+      "Built a daily Cypress and REST API test pipeline.",
+      "Led a team of 5 developers.",
+    ],
+  },
+  {
+    title: "TestHoop",
+    accent: "cyan",
+    kind: "work",
+    stage: "Personal Product",
+    location: "Pune, India",
+    period: "2026-Present",
+    role: "Creator",
+    narrative:
+      "Designed and launched a live exam-practice platform, with implementation by Claude Code under automated quality gates.",
+    tags: ["Java 21", "Spring Boot", "PostgreSQL", "Domain-Driven Design", "Claude Code"],
+    highlights: [
+      "Live at testhoop.com with 5,970 questions across 362 mock exams (figures from November 2026).",
+      "A modular monolith of 24 Maven modules, with boundaries enforced by ArchUnit.",
+      "82 releases between July and November 2026.",
     ],
   },
 ];

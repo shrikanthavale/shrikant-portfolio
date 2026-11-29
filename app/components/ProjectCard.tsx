@@ -24,7 +24,6 @@ import {
   ServerCog,
   ShieldCheck,
   Triangle,
-  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -92,10 +91,6 @@ export const TECH_BADGE_META: Record<string, { icon: LucideIcon; tone: string }>
   Db2: {
     icon: ServerCog,
     tone: "border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-700/50 dark:bg-blue-500/10 dark:text-blue-100",
-  },
-  "Robot Framework": {
-    icon: Workflow,
-    tone: "border-teal-300 bg-teal-50 text-teal-700 dark:border-teal-700/50 dark:bg-teal-500/10 dark:text-teal-100",
   },
   Microservices: {
     icon: Cpu,

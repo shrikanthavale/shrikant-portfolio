@@ -62,7 +62,6 @@ const TAG_GROUPS: Record<string, string> = {
   "GitHub Actions": "DevOps",
   SonarCloud: "DevOps",
   Vercel: "DevOps",
-  "Robot Framework": "Testing",
   Microservices: "Architecture",
   "System Design": "Architecture",
   Security: "Architecture",
