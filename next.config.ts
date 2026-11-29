@@ -43,6 +43,21 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Project pages removed from the site; keep old links and search results working.
+  async redirects() {
+    return [
+      {
+        source: "/projects/admin-console-modernization",
+        destination: "/projects",
+        permanent: true,
+      },
+      {
+        source: "/projects/integration-test-automation-initiative",
+        destination: "/projects/emergency-operations-control-platform",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

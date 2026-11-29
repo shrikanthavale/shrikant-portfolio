@@ -37,3 +37,25 @@ test.describe("Static pages", () => {
     await expect(page.locator("h1")).toBeVisible();
   });
 });
+
+test.describe("Removed project pages", () => {
+  test("admin console page redirects permanently to all projects", async ({ request }) => {
+    const response = await request.get("/projects/admin-console-modernization", {
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe("/projects");
+  });
+
+  test("test automation page redirects permanently to the eurofunk case study", async ({
+    request,
+  }) => {
+    const response = await request.get("/projects/integration-test-automation-initiative", {
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe(
+      "/projects/emergency-operations-control-platform",
+    );
+  });
+});
