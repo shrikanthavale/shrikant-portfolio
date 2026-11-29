@@ -152,18 +152,16 @@ export const projects: Project[] = [
     ],
     role: "Software Engineer - employee in Austria 2015 - 2018, contractor from Pune 2018 - 2026",
     context:
-      "A mission-critical command-center platform used in public safety that runs 24x7. I developed the core service and several other Java services, led a team of 5 developers, and for eight years worked from Pune with a team in Austria.",
+      "A mission-critical command-center platform used in public safety that runs 24x7. I developed the core service and several other Java services, and for eight years worked from Pune with a team in Austria.",
     architecture: [
       "Developed the core service and several other Java services of the platform with Spring Boot.",
       "Built event-driven communication between services with RabbitMQ.",
       "Used Redis for low-latency shared state between services.",
-      "Introduced in-memory caching in resource allocation, which sped up the search for the nearest suitable units for an incident.",
-      "Helped restructure the core monolith into team-owned, domain-driven modules, using spec-driven, AI-assisted development.",
+      "Helped restructure the core monolith into team-owned, domain-driven modules.",
     ],
     outcomes: [
       "Improved service response time by 30% by resolving performance bottlenecks, including inefficient database queries.",
       "Built a daily automated test pipeline with Cypress and REST API tests, cutting manual testing by about 50%.",
-      "Led a team of 5 developers, including code reviews and mentoring.",
       "Worked from Pune with a team in Austria for eight years.",
     ],
   },
