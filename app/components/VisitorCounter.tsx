@@ -53,7 +53,8 @@ export default function VisitorCounter() {
       }
     };
 
-    fetchVisits();
+    // fetchVisits handles its own errors.
+    void fetchVisits();
 
     return () => {
       isMounted = false;
