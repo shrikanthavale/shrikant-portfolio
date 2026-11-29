@@ -90,12 +90,13 @@ export const projects: Project[] = [
       "Verifier port with pluggable oracles: javac compile-and-run for Java, JDBC against a real Oracle fixture for SQL, SymPy for symbolic maths, Pint for units-bearing physics and chemistry quantities, a Java chemistry verifier (oxidation numbers, equation balancing, IUPAC names via OPSIN/CDK), and an LLM judge for conceptual items.",
       "Six content lints (key distribution, near-duplicate detection, duplicate options, positional references, letter references in explanations, per-batch key balance) with one definition in core, reported by coverage and enforced as hard gates by import.",
       "Import talks to TestHoop only through its vendored OpenAPI contract — generated DTOs, a contract test and a WireMock harness — never its database; writes are idempotent via content-hash external IDs and guarded by a committed ids.lock that CI refuses to let drift.",
+      "Verification returns a verdict with a confidence, a method and evidence (pass, fail or unverifiable), not a boolean, and low-confidence items go to review first.",
     ],
     outcomes: [
       "Over 350 question batches across 7 tracks and 17 exam packs, from Java OCP through MHT-CET physics, chemistry and maths — every one gated by an oracle or a judge before import.",
       "Grew from a Java-only tool into a domain-extensible framework by the rule of three: adding maths, physics and chemistry each required a new oracle adapter, not a rewrite of the core.",
       "Catalog correctness is a CI gate — a pack with a key-position bias, a near-duplicate or an unanswerable question fails the build before it can reach students.",
-      "~900 commits since May 2026 with ~290 Java sources and 100+ test classes, developed with Claude Code sessions driven by phase-structured prompts and reviewed branch by branch.",
+      "~900 commits since May 2026 with ~290 Java sources and 100+ test classes, developed with Claude Code sessions driven by phase-structured prompts.",
     ],
   },
   {

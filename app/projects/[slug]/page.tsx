@@ -33,6 +33,7 @@ const architectureLabelsBySlug: Record<string, string[]> = {
     "Verification oracles",
     "Content lints",
     "Import contract",
+    "Confidence-bearing verdict",
   ],
   "emergency-operations-control-platform": [
     "Core Spring Boot services",
