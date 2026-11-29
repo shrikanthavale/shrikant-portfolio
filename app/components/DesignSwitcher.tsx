@@ -15,7 +15,7 @@ const DESIGNS: { id: DesignId; label: string; icon: LucideIcon }[] = [
 const STORAGE_KEY = "portfolio-design";
 
 function readDesign(): DesignId {
-  const current = document.documentElement.getAttribute("data-design");
+  const current = document.documentElement.dataset.design;
   return DESIGNS.find((d) => d.id === current)?.id ?? "bento";
 }
 
@@ -26,7 +26,7 @@ function subscribeToDesign(callback: () => void) {
 }
 
 function applyDesign(id: DesignId) {
-  document.documentElement.setAttribute("data-design", id);
+  document.documentElement.dataset.design = id;
   try {
     localStorage.setItem(STORAGE_KEY, id);
   } catch {

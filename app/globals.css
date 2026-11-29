@@ -1,8 +1,10 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 section[id],
@@ -33,6 +35,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   line-height: 1.65;
+  transition:
+    background-color 360ms ease,
+    color 360ms ease;
 }
 
 .heading-gradient {
@@ -60,9 +65,14 @@ body {
   opacity: 0.28;
   transform: scaleX(0.35);
   transform-origin: left;
-  transition:
-    transform 180ms ease,
-    opacity 180ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-link-subtle::after {
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease;
+  }
 }
 
 .text-link-subtle:hover::after {
@@ -1099,12 +1109,6 @@ html[data-design="terminal"].dark {
 }
 
 /* ---- semantic utilities -------------------------------------------- */
-
-body {
-  transition:
-    background-color 360ms ease,
-    color 360ms ease;
-}
 
 .ds-page {
   background: var(--ds-bg);
