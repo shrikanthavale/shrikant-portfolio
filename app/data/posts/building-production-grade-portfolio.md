@@ -29,15 +29,15 @@ The first architectural decision was to make the portfolio reusable. All persona
 export const siteConfig = {
   person: {
     name: "Shrikant Havale",
-    title: "Senior Backend Engineer",
+    title: "Senior Java Backend Engineer",
   },
   social: [
     { label: "GitHub", href: "https://github.com/shrikanthavale", icon: "Github" },
     { label: "LinkedIn", href: "https://linkedin.com/in/shrikanthavale", icon: "Linkedin" },
   ],
   hero: {
-    tagline: "Senior Java Backend Engineer · Available for Consulting",
-    headline: "Backend expertise, when your team needs it most",
+    tagline: "Senior Java Backend Engineer · Pune, India · Available immediately",
+    headline: "Java backend engineer for mission-critical systems",
     // ...
   },
   seo: {

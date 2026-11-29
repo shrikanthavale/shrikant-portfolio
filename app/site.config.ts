@@ -1,12 +1,23 @@
+export type SitePerson = {
+  name: string;
+  title: string;
+  location: string;
+  /** Omit when there is no current employer; the JSON-LD then leaves out worksFor. */
+  currentEmployer?: string;
+  profilePhoto: string;
+  knowsAbout: string[];
+};
+
+const person: SitePerson = {
+  name: "Shrikant Havale",
+  title: "Senior Java Backend Engineer",
+  location: "Pune, India",
+  profilePhoto: "/profile.jpg",
+  knowsAbout: ["Java", "Spring Boot", "Microservices", "RabbitMQ", "Redis", "Distributed Systems"],
+};
+
 export const siteConfig = {
-  person: {
-    name: "Shrikant Havale",
-    title: "Senior Backend Engineer",
-    location: "Austria",
-    currentEmployer: "Eurofunk Kappacher Gmbh",
-    profilePhoto: "/profile.jpg",
-    knowsAbout: ["Java", "Spring Boot", "Microservices", "RabbitMQ", "Redis", "Distributed Systems"],
-  },
+  person,
 
   /**
    * All social profiles.
@@ -52,18 +63,18 @@ export const siteConfig = {
   },
 
   hero: {
-    tagline: "Senior Java Backend Engineer · Available for Consulting",
-    headline: "Backend expertise, when your team needs it most",
-    bio: "15+ years designing and delivering resilient Java backend systems for mission-critical environments. I work with teams on focused engagements — architecture reviews, microservices design, event-driven systems, and delivery quality improvements.",
+    tagline: "Senior Java Backend Engineer · Pune, India · Available immediately",
+    headline: "Java backend engineer for mission-critical systems",
+    bio: "15+ years of Java backend experience, including 11 years building Spring Boot services for 24x7 command-center systems in public safety. Creator of TestHoop, a live exam-practice platform. Looking for a full-time senior backend or lead role in India, and open to relocation.",
     credentials: "Oracle Certified Professional · Java SE 17 · Spring Certified Professional 2024",
     cta: {
-      primary: { label: "Let's work together", href: "#contact-form" },
+      primary: { label: "Get in touch", href: "#contact-form" },
       secondary: { label: "View Projects", href: "#projects" },
     },
     services: [
       {
-        title: "Architecture reviews",
-        description: "Microservices design, distributed systems assessment",
+        title: "Reliable backend services",
+        description: "Java, Spring Boot, Hibernate and REST APIs for systems that must stay up",
         icon: "LayoutTemplate",
         colors: {
           border: "border-sky-200 dark:border-sky-800/60",
@@ -73,7 +84,7 @@ export const siteConfig = {
       },
       {
         title: "Event-driven systems",
-        description: "RabbitMQ, Redis — async processing and coordination",
+        description: "RabbitMQ and Redis for asynchronous processing and fast shared state",
         icon: "Zap",
         colors: {
           border: "border-violet-200 dark:border-violet-800/60",
@@ -82,8 +93,8 @@ export const siteConfig = {
         },
       },
       {
-        title: "Delivery quality",
-        description: "Test automation, CI/CD, reducing manual effort",
+        title: "Quality and delivery",
+        description: "Automated testing, CI pipelines and architecture rules that hold",
         icon: "ShieldCheck",
         colors: {
           border: "border-emerald-200 dark:border-emerald-800/60",
@@ -93,20 +104,20 @@ export const siteConfig = {
       },
     ],
     stats: [
-      { value: "15+ certs", label: "active certifications" },
-      { value: "Austria + India", label: "cross-border delivery" },
-      { value: "Robot + Cypress", label: "test automation" },
-      { value: "Since 2008", label: "professional Java development" },
+      { value: "15+ years", label: "Java backend development" },
+      { value: "11 years", label: "24x7 public-safety systems" },
+      { value: "Java SE 17 + Spring", label: "certified professional" },
+      { value: "TestHoop", label: "live product, designed solo" },
     ],
   },
 
   contact: {
-    heading: "Let's build scalable systems together",
+    heading: "Hiring for a backend or lead role?",
     subheading:
-      "I design resilient backend systems, distributed architectures, and high-throughput event-driven platforms.",
+      "I am looking for a full-time senior Java backend or lead position in India. I am based in Pune, open to relocation and available immediately.",
     hintsTitle: "To help me respond faster, please include:",
-    hints: ["Project context or role details", "Expected timeline", "Relevant links or references"],
-    messagePlaceholder: "Tell me a bit about the project, role, or problem you want to discuss.",
+    hints: ["Role and company", "Location and work model", "Link to the job description"],
+    messagePlaceholder: "Tell me about the role, the team and the tech stack.",
     responseTime: "Usually responds within 24 hours",
     successMessage: "Thanks for reaching out. I will get back to you within 24 hours.",
   },
@@ -139,15 +150,19 @@ export const siteConfig = {
     url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.shrikant-havale.in",
     siteName: "Shrikant Havale Portfolio",
     description:
-      "Shrikant Havale is a Senior Backend Engineer specializing in Java microservices, distributed systems, resiliency, observability, and event-driven architecture.",
+      "Shrikant Havale is a Senior Java Backend Engineer in Pune, India, with 15+ years of experience in Spring Boot services, event-driven systems and mission-critical platforms.",
     ogDescription:
       "Portfolio showcasing Java backend engineering work in resilient microservices, distributed systems, and technical architecture.",
     ogImage: "/profile.jpg",
     keywords: [
       "Shrikant Havale",
-      "Senior Backend Engineer",
+      "Senior Java Backend Engineer",
       "Java Backend Developer",
       "Spring Boot",
+      "Hibernate",
+      "RabbitMQ",
+      "Redis",
+      "Pune",
       "Microservices",
       "Distributed Systems",
       "Portfolio",

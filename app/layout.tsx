@@ -8,6 +8,7 @@ import RevealInit from "@/app/components/RevealInit";
 import "./globals.css";
 
 import { siteConfig } from "@/app/site.config";
+import { buildPersonJsonLd } from "@/app/lib/personJsonLd";
 
 const { person, seo, social } = siteConfig;
 const pageTitle = `${person.name} | ${person.title}`;
@@ -109,20 +110,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: person.name,
-    url: seo.url,
-    image: `${seo.url}${person.profilePhoto}`,
-    jobTitle: person.title,
-    worksFor: {
-      "@type": "Organization",
-      name: person.currentEmployer,
-    },
-    knowsAbout: person.knowsAbout,
+  const personJsonLd = buildPersonJsonLd({
+    person,
+    siteUrl: seo.url,
     sameAs: social.map((s) => s.href),
-  };
+  });
 
   return (
     <html lang="en" data-design="bento" suppressHydrationWarning>
