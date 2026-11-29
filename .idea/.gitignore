@@ -8,3 +8,5 @@
 /dataSources.local.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+# Java formatter plugin setting; not used in this TypeScript project
+/palantir-java-format.xml
