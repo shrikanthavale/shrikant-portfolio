@@ -81,7 +81,7 @@ export default function BentoHero() {
         })}
 
         <div
-          className="reveal ds-card ds-card-hover flex items-center justify-between gap-4 p-6 lg:col-span-2"
+          className="reveal ds-card ds-card-hover flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center lg:flex-col lg:items-start"
           style={{ "--reveal-delay": "460ms" } as React.CSSProperties}
         >
           <div className="flex flex-wrap gap-x-8 gap-y-3">
