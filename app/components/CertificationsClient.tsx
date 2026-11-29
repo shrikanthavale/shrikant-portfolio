@@ -27,7 +27,7 @@ export default function CertificationsClient({ certifications }: Readonly<Certif
   const [search, setSearch] = useState("");
   const [selectedDomain, setSelectedDomain] = useState("all");
   const [selectedIssuer, setSelectedIssuer] = useState("all");
-  const [selectedFeatured, setSelectedFeatured] = useState("featured");
+  const [selectedFeatured, setSelectedFeatured] = useState("all");
 
   const domains = useMemo(
     () => ["all", ...Array.from(new Set(certifications.map((item) => item.domain))).sort((a, b) => a.localeCompare(b))],
@@ -124,21 +124,16 @@ export default function CertificationsClient({ certifications }: Readonly<Certif
               onChange={(event) => setSelectedFeatured(event.target.value)}
               className="ds-input w-full px-3 py-2 text-sm"
             >
-              <option value="featured">Featured only</option>
               <option value="all">All certifications</option>
+              <option value="featured">Featured only</option>
             </select>
           </label>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="ds-muted text-sm">
-              Showing <span className="ds-text font-semibold">{filteredCertifications.length}</span> of {certifications.length} certifications.
-            </p>
-            {selectedFeatured === "featured" && (
-              <span className="ds-chip">Default filter: Featured only</span>
-            )}
-          </div>
+          <p className="ds-muted text-sm">
+            Showing <span className="ds-text font-semibold">{filteredCertifications.length}</span> of {certifications.length} certifications.
+          </p>
           <button
             type="button"
             onClick={resetFilters}
@@ -155,11 +150,12 @@ export default function CertificationsClient({ certifications }: Readonly<Certif
         </div>
       ) : (
         <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filteredCertifications.map((item, index) => (
+          {/* No .reveal here: RevealInit only sees elements present on page load, so cards
+              mounted by a filter change would stay invisible. */}
+          {filteredCertifications.map((item) => (
             <article
               key={item.id}
-              className="ds-card ds-card-hover reveal relative flex h-full flex-col justify-between p-5"
-              style={{ "--reveal-delay": `${index * 110}ms` } as React.CSSProperties}
+              className="ds-card ds-card-hover relative flex h-full flex-col justify-between p-5"
             >
               {item.featured && (
                 <span
