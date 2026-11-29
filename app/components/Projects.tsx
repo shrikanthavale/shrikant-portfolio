@@ -2,11 +2,7 @@ import ProjectCard from "./ProjectCard";
 import Link from "next/link";
 import { projects } from "@/app/data/projects";
 
-const featuredSlugs = [
-  "portfolio-development",
-  "secure-code-execution-engine",
-  "emergency-operations-control-platform",
-];
+const featuredSlugs = ["testhoop", "emergency-operations-control-platform", "testhoop-qgen"];
 const featuredProjects = featuredSlugs
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter(Boolean);
