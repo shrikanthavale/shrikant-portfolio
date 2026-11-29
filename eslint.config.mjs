@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated locally by Jest and Playwright; never in a CI checkout.
+    "coverage/**",
+    "playwright-report/**",
   ]),
 ]);
 
